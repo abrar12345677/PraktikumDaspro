@@ -2,7 +2,7 @@ package Pertemuan13;
 
 public class Bioskop01 {
     public static void main(String[] args) {
-     
+
         String[][] penonton = new String[4][2];
 
         penonton[0][0] = "Amin";
@@ -21,8 +21,8 @@ public class Bioskop01 {
 
         System.out.println("Penonton pada baris ke-3: ");
 
-        for (String i : penonton[2]) {
-            System.out.println(i);
+        for (int i = 0; i < penonton[2].length; i++) {
+            System.out.println(penonton[2][i]);
         }
     }
 }
