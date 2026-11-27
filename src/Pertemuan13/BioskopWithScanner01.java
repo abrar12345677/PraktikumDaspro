@@ -3,6 +3,24 @@ package Pertemuan13;
 import java.util.Scanner;
 
 public class BioskopWithScanner01 {
+    static int bacaAngka(Scanner sc, String label, int max) {
+        while (true) {
+            System.out.print("Masukkan " + label + " (1-" + max + "): ");
+            if (!sc.hasNextInt()) {
+                System.out.println(label + " harus berupa angka!");
+                sc.nextLine();
+                continue;
+            }
+            int nilai = sc.nextInt();
+            sc.nextLine();
+            if (nilai < 1 || nilai > max) {
+                System.out.println(label + " " + nilai + " tidak tersedia! Pilih 1-" + max + ".");
+            } else {
+                return nilai;
+            }
+        }
+    }
+
     public static void main(String[] args) {
         Scanner abror = new Scanner(System.in);
 
@@ -31,45 +49,21 @@ public class BioskopWithScanner01 {
                         nama = abror.nextLine();
 
                         while (true) {
-                            System.out.print("Masukkan baris (1-" + penonton.length + "): ");
-                            if (!abror.hasNextInt()) {
-                                System.out.println("Baris harus berupa angka!");
-                                abror.nextLine();
-                                continue;
-                            }
-                            baris = abror.nextInt();
-                            abror.nextLine();
-                            if (baris < 1 || baris > penonton.length) {
-                                System.out.println("Baris " + baris + " tidak tersedia! Pilih 1-"
-                                        + penonton.length + ".");
-                            } else {
-                                break;
-                            }
-                        }
-                        while (true) {
-                            System.out.print("Masukkan kolom (1-" + penonton[0].length + "): ");
-                            if (!abror.hasNextInt()) {
-                                System.out.println("Kolom harus berupa angka!");
-                                abror.nextLine();
-                                continue;
-                            }
-                            kolom = abror.nextInt();
-                            abror.nextLine();
-                            if (kolom < 1 || kolom > penonton[0].length) {
-                                System.out.println("Kolom " + kolom + " tidak tersedia! Pilih 1-"
-                                        + penonton[0].length + ".");
+                            baris = bacaAngka(abror, "baris", penonton.length);
+                            kolom = bacaAngka(abror, "kolom", penonton[0].length);
+
+                            if (penonton[baris - 1][kolom - 1] != null) {
+                                System.out.println("PERINGATAN: Kursi baris " + baris
+                                        + ", kolom " + kolom + " sudah diisi oleh "
+                                        + penonton[baris - 1][kolom - 1]
+                                        + ". Silakan pilih kursi lain.");
                             } else {
                                 break;
                             }
                         }
 
-                        if (penonton[baris - 1][kolom - 1] != null) {
-                            System.out.println("Kursi sudah terisi oleh "
-                                    + penonton[baris - 1][kolom - 1] + "!");
-                        } else {
-                            penonton[baris - 1][kolom - 1] = nama;
-                            System.out.println("Data berhasil disimpan.");
-                        }
+                        penonton[baris - 1][kolom - 1] = nama;
+                        System.out.println("Data berhasil disimpan.");
 
                         System.out.print("Input penonton lainnya? (y/n): ");
                         pilihan = abror.nextLine();
@@ -81,7 +75,7 @@ public class BioskopWithScanner01 {
                     break;
 
                 case 2:
-                    System.out.println("\n=== DAFTAR PENONTON ===");
+                    System.out.println("\nDAFTAR PENONTON");
                     for (int i = 0; i < penonton.length; i++) {
                         for (int j = 0; j < penonton[i].length; j++) {
                             String isi = (penonton[i][j] == null) ? "***" : penonton[i][j];
